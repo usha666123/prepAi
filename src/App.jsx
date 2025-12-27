@@ -4,9 +4,6 @@ import viteLogo from '/vite.svg'
 import './App.css'
 import Login from './login'
 import Signup from './signup'
-import Home from './Home'
-import Dashboard from './Dashboard'
-
 
 
 function App() {
@@ -16,7 +13,6 @@ function App() {
     <div>
       {reg && <Signup />}
       {login && <Login />}
-      
     </div>
   )
 }
