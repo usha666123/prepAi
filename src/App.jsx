@@ -1,5 +1,6 @@
 import { Routes, Route, Link } from "react-router-dom";
 import "./App.css";
+import Home from "./Home";
 
 import Login from "./login";
 import Signup from "./signup";
@@ -7,15 +8,17 @@ import Signup from "./signup";
 function App() {
   return (
     <div className="app-container">
-      <nav>
-        {/* Navigation */}
+      
+      {/* <nav>
+        
         <Link to="/login">Login</Link> |{" "}
         <Link to="/signup">Signup</Link>
-      </nav>
+      </nav> */}
 
       {/* Routes setup */}
       <Routes>
-        <Route path="/" element={<h2>Welcome to Prep AI</h2>} />
+        <Route path="/" element={<Home />} />
+       
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
       </Routes>

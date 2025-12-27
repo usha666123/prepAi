@@ -3,6 +3,7 @@
 // import HowItWorks from "./components/HowItWorks";
 // import Features from "./components/Features";
 // import CTA from "./components/CTA";
+import { Link } from "react-router-dom";
 const steps = [
   {
     title: "Choose Role",
@@ -42,9 +43,11 @@ const Home = () => {
           and track your progress like FAANG candidates.
         </p>
 
-        <button >
-        Start Now
-      </button>
+        <nav>
+                {/* Navigation */}
+                <Link to="/login">Login</Link> |{" "}
+                <Link to="/signup">Signup</Link>
+              </nav>
       </div>
     <div>
       <h2 >
