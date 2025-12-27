@@ -1,20 +1,26 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import Login from './login'
-import Signup from './signup'
+import { Routes, Route, Link } from "react-router-dom";
+import "./App.css";
 
+import Login from "./login";
+import Signup from "./signup";
 
 function App() {
-  const [login,setLogin]=useState(false);
-  const [reg,setreg]=useState(false);
   return (
-    <div>
-      {reg && <Signup />}
-      {login && <Login />}
+    <div className="app-container">
+      <nav>
+        {/* Navigation */}
+        <Link to="/login">Login</Link> |{" "}
+        <Link to="/signup">Signup</Link>
+      </nav>
+
+      {/* Routes setup */}
+      <Routes>
+        <Route path="/" element={<h2>Welcome to Prep AI</h2>} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+      </Routes>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
