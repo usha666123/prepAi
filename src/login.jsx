@@ -20,7 +20,7 @@ const Login = () => {
       localStorage.setItem("token", res.data.token);
 
       // redirect to dashboard
-      navigate("/dashboard");
+      navigate("/Dashboard");
     } catch (err) {
       alert("Invalid credentials");
     }
