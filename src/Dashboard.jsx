@@ -1,46 +1,49 @@
-
-import StatCard from "./components/StatCard";
-import ReadinessScore from "./components/ReadinessScore";
-import SkillProgress from "./components/SkillProgress";
-import RecentInterviews from "./components/RecentInterviews";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const Dashboard = () => {
+  const [user, setUser] = useState(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+
+    const fetchDashboard = async () => {
+      try {
+        const res = await axios.get(
+          "http://localhost:5000/api/dashboard",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        setUser(res.data.user);
+      } catch (err) {
+        localStorage.removeItem("token");
+        navigate("/login");
+      }
+    };
+
+    fetchDashboard();
+  }, [navigate]);
+
   return (
     <div>
-      
-      <div >
-      <div >
-        AI Interview
-      </div>
-
-      <nav >
-        <Link to="./dashboard">Dashboard</Link>
-        <Link  to="./interview">Mock Interview</Link>
-        <Link  to="./history">History</Link>
-        <Link  to="./profile">Profile</Link>
-      </nav>
-    </div>
-
-      <div >
-        <h1 >
-          Dashboard
-        </h1>
-
-        <div >
-          <StatCard title="Total Interviews" value="24" />
-          <StatCard title="Average Score" value="76%" />
-          <StatCard title="Strongest Skill" value="HR" />
-          <StatCard title="Weak Area" value="System Design" />
-        </div>
-
-        <div >
-          <ReadinessScore />
-          <SkillProgress />
-        </div>
-
-        <RecentInterviews />
-      </div>
-
+      <h1>Dashboard</h1>
+      {user && (
+        <>
+          <p>Name: {user.name}</p>
+          <p>Email: {user.email}</p>
+        </>
+      )}
     </div>
   );
 };

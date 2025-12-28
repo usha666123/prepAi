@@ -1,60 +1,54 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
-function Login() {
+const Login = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    password: "",
-  });
 
-  function handleChange(e) {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  }
-
-  function handleSubmit(e) {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    // You can validate here
-    console.log("Login data:", formData);
 
-    // Example: after successful login
-    // navigate("/dashboard"); // optional
-  }
+    try {
+      const res = await axios.post(
+        "http://localhost:5000/api/auth/login",
+        { email, password }
+      );
+
+      // store token
+      localStorage.setItem("token", res.data.token);
+
+      // redirect to dashboard
+      navigate("/dashboard");
+    } catch (err) {
+      alert("Invalid credentials");
+    }
+  };
 
   return (
-    <div className="auth-form">
+    <form onSubmit={handleLogin}>
       <h2>Login</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          value={formData.name}
-          onChange={handleChange}
-        />
-        <input
-          type="text"
-          name="phone"
-          placeholder="Phone"
-          value={formData.phone}
-          onChange={handleChange}
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-        />
-        <button type="submit">Submit</button>
-      </form>
 
-      <p>
-        Don’t have an account? <Link to="/signup">Signup</Link>
-      </p>
-    </div>
+      <input
+        type="email"
+        placeholder="Email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+      />
+
+      <input
+        type="password"
+        placeholder="Password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        required
+      />
+
+      <button type="submit">Login</button>
+    </form>
   );
-}
+};
 
 export default Login;

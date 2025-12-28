@@ -1,29 +1,16 @@
-import { Routes, Route, Link } from "react-router-dom";
-import "./App.css";
-import Home from "./Home";
-
+import { Routes, Route } from "react-router-dom";
 import Login from "./login";
 import Signup from "./signup";
+import Dashboard from "./Dashboard";
 
-function App() {
+const App = () => {
   return (
-    <div className="app-container">
-      
-      {/* <nav>
-        
-        <Link to="/login">Login</Link> |{" "}
-        <Link to="/signup">Signup</Link>
-      </nav> */}
-
-      {/* Routes setup */}
-      <Routes>
-        <Route path="/" element={<Home />} />
-       
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-      </Routes>
-    </div>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+      <Route path="/Dashboard" element={<Dashboard />} />
+    </Routes>
   );
-}
+};
 
 export default App;
