@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import "./logsign.css";
 
 function Signup() {
   const [formData, setFormData] = useState({
@@ -21,14 +22,12 @@ function Signup() {
       return;
     }
     console.log("Signup data:", formData);
-
-    // Here you would send form data to a backend server
   }
 
   return (
-    <div className="auth-form">
+    <div className="container">
+    <form className="auth-form" onSubmit={handleSubmit}>
       <h2>Signup</h2>
-      <form onSubmit={handleSubmit}>
         <input
           type="text"
           name="name"

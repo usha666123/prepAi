@@ -4,6 +4,7 @@
 // import Features from "./components/Features";
 // import CTA from "./components/CTA";
 import { Link } from "react-router-dom";
+import "./Home.css";
 const steps = [
   {
     title: "Choose Role",
@@ -44,7 +45,6 @@ const Home = () => {
         </p>
 
         <nav>
-                {/* Navigation */}
                 <Link to="/login">Login</Link> |{" "}
                 <Link to="/signup">Signup</Link>
               </nav>
@@ -54,11 +54,11 @@ const Home = () => {
         How It Works
       </h2>
 
-      <div >
+      <div className="steps-container">
         {steps.map((step, index) => (
           <div
             key={index}
-            
+            className="steps-card"
           >
             <div >
               {index + 1}
@@ -75,10 +75,11 @@ const Home = () => {
         Why This Platform?
       </h2>
 
-      <div >
+      <div className="features-container">
         {features.map((feature, index) => (
           <div
             key={index}
+            className="feature-card"
             >
             <p>{feature}</p>
           </div>

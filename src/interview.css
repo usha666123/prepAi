@@ -1,0 +1,124 @@
+/* ===== GLOBAL DARK THEME ===== */
+:root {
+  --bg: #0f1220;
+  --surface: #1d2233;
+  --card-bg: #23283f;
+  --input-bg: #262d40;
+  --border: #2f3040;
+  --accent: #5bb7ff;
+  --accent-light: #80c9ff;
+  --text-main: #ececec;
+  --text-muted: #a7aab3;
+  --btn-bg: #3c7cff;
+  --btn-hover: #245bb5;
+}
+
+/* ===== PAGE WRAPPER ===== */
+.interview-wrapper {
+  background: var(--bg);
+  min-height: 100vh;
+  padding: 32px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ===== CARD ===== */
+.interview-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 700px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--text-main);
+}
+
+/* ===== TITLE ===== */
+.interview-card h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0;
+  text-align: center;
+}
+
+/* ===== SELECT INPUTS ===== */
+.interview-card select {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--input-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: 0.25s ease;
+}
+
+.interview-card select:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 6px rgba(90, 168, 255, 0.45);
+}
+
+/* ===== TEXTAREA ===== */
+.interview-card textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--input-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  resize: vertical;
+  font-size: 1rem;
+  transition: 0.25s ease;
+}
+
+.interview-card textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 6px rgba(90, 168, 255, 0.45);
+}
+
+/* ===== BUTTONS ===== */
+.interview-card button {
+  background: var(--btn-bg);
+  border: none;
+  color: #fff;
+  padding: 12px 18px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease, transform 0.2s ease;
+}
+
+.interview-card button:hover {
+  background: var(--btn-hover);
+  transform: translateY(-2px);
+}
+
+/* ===== FEEDBACK ===== */
+.interview-feedback {
+  background: #1f283a;
+  color: var(--text-main);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.97rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .interview-card {
+    padding: 22px;
+    gap: 16px;
+  }
+  .interview-card h3 {
+    font-size: 1.3rem;
+  }
+}

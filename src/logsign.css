@@ -1,0 +1,122 @@
+/* GLOBAL DARK MODE SETUP */
+:root {
+  --bg: #11141a;
+  --surface: #1e2330;
+  --accent: #5aa8ff;
+  --btn-bg: #2a65d9;
+  --btn-hover: #1f4abc;
+  --text-main: #e0e0e0;
+  --text-muted: #a3a7b0;
+  --input-bg: #262d40;
+  --input-border: #2c3142;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  font-family: "Inter", sans-serif;
+  color: var(--text-main);
+}
+
+/* CONTAINER CENTERED ON SCREEN */
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 12px;
+}
+
+/* FORM CARD */
+.auth-form {
+  background: var(--surface);
+  padding: 36px 28px;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--input-border);
+  text-align: center;
+}
+
+/* FORM TITLE */
+.auth-form h2 {
+  margin-bottom: 24px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* INPUT FIELDS */
+.auth-form input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-main);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: 0.25s ease;
+}
+
+.auth-form input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 6px rgba(90, 168, 255, 0.45);
+}
+
+/* SIGNUP BUTTON */
+.auth-form button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 14px;
+  background: var(--btn-bg);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.auth-form button:hover {
+  background: var(--btn-hover);
+}
+
+/* LOGIN LINK TEXT */
+.container > p {
+  margin-top: 14px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.container > p a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.container > p a:hover {
+  text-decoration: underline;
+  color: var(--accent-light);
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .auth-form {
+    padding: 28px 18px;
+  }
+  .auth-form h2 {
+    font-size: 1.6rem;
+  }
+  .auth-form button {
+    font-size: 1rem;
+  }
+}

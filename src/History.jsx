@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
-
+import { useNavigate, Link } from "react-router-dom";
+import "./History.css";
 const History = () => {
   const [history, setHistory] = useState([]);
   const navigate = useNavigate();
@@ -32,29 +32,32 @@ const History = () => {
     fetchHistory();
   }, [navigate]);
 
-  return (
-    <div>
-      <h2>Interview History</h2>
+return (
+  <div className="history-container">
+    <h2 className="history-header">Interview History</h2>
 
-      {history.length === 0 ? (
-        <p>No interviews taken yet.</p>
-      ) : (
-        history.map((interview) => (
-          <div
+    {history.length === 0 ? (
+      <p className="no-history">No interviews taken yet.</p>
+    ) : (
+      <div className="history-list">
+        {history.map((interview) => (
+          <Link
             key={interview._id}
-            style={{ border: "1px solid #ccc", margin: "10px", padding: "10px" }}
+            to={`/interview/${interview._id}`}
+            style={{ textDecoration: "none", color: "inherit" }}
           >
-            <p><strong>Role:</strong> {interview.role}</p>
-            <p><strong>Score:</strong> {interview.score}</p>
-            <p>
-              <strong>Date:</strong>{" "}
-              {new Date(interview.createdAt).toLocaleDateString()}
-            </p>
-          </div>
-        ))
-      )}
-    </div>
-  );
+            <div className="history-card">
+              <p><b>Role:</b> {interview.role}</p>
+              <p><b>Score:</b> {interview.score}</p>
+              <p><b>Date:</b> {new Date(interview.createdAt).toLocaleDateString()}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+    )}
+  </div>
+);
+
 };
 
 export default History;

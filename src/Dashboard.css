@@ -1,0 +1,192 @@
+/* ================= GLOBAL DARK THEME ================= */
+:root {
+  --primary-bg: #0f1220;
+  --surface-bg: #1d2233;
+  --card-bg: #23283f;
+  --btn-primary: #3c7cff;
+  --btn-bg: #3678db;
+  --btn-hover: #245bb5;
+  --text-main: #ececec;
+  --text-muted: #a7aab3;
+  --border: #2f3040;
+  --accent: #5bb7ff;
+  --accent-light: #80c9ff;
+  --section-bg: #262b3a;
+}
+
+/* ===== PAGE LAYOUT ===== */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  background: var(--primary-bg);
+  color: var(--text-main);
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== NAVBAR ===== */
+.dash-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 30px;
+  background: var(--surface-bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.dash-logo {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.dash-navlinks {
+  display: flex;
+  gap: 28px;
+}
+
+.dash-navlinks a {
+  font-size: 1rem;
+  color: var(--text-main);
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  background: var(--btn-primary);
+  transition: 0.2s ease;
+  font-weight: 500;
+}
+
+.dash-navlinks a:hover {
+  background: var(--btn-hover);
+  color: #fff;
+}
+
+.dash-logout-btn {
+  background: #d03f3f;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  color: #fff;
+}
+
+.dash-logout-btn:hover {
+  background: #a12c2c;
+}
+
+/* ===== MAIN CONTENT AREA ===== */
+.dash-content {
+  padding: 28px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+/* ===== STATISTICS CARDS ===== */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 26px;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  padding: 26px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  transition: 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-light);
+}
+
+.stat-card .title {
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.stat-card .value {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* ===== ACTION BUTTONS SECTION ===== */
+.dash-actions {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  padding: 22px 0;
+  background: var(--section-bg);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.dash-actions a button {
+  background: var(--btn-primary);
+  border: none;
+  color: #fff;
+  padding: 14px 22px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-weight: 600;
+}
+
+.dash-actions a button:hover {
+  background: var(--btn-hover);
+  transform: translateY(-2px);
+}
+
+/* ===== CHART SECTIONS (WIDER & CLEAR) ===== */
+.dash-charts {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Each chart should take ~70% of available width on larger screens */
+.dash-chart-card {
+  background: var(--card-bg);
+  padding: 26px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  flex: 0 1 72%;  /* 72% width */
+  min-width: 300px;
+  transition: 0.3s ease;
+}
+
+.dash-chart-card h2 {
+  font-size: 1.45rem;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+/* On very large screens, make the charts slightly more narrow so they’re balanced */
+@media (min-width: 1600px) {
+  .dash-chart-card {
+    flex: 0 1 60%; /* ~60% on big screens */
+  }
+}
+
+/* On medium screens, stack charts vertically */
+@media (max-width: 1024px) {
+  .dash-chart-card {
+    flex: 0 1 90%;
+  }
+}

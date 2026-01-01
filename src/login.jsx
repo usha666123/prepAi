@@ -1,7 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-
+import "./logsign.css";
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -27,7 +27,8 @@ const Login = () => {
   };
 
   return (
-    <form onSubmit={handleLogin}>
+     <div className="container">
+    <form className="auth-form" onSubmit={handleLogin}>
       <h2>Login</h2>
 
       <input
@@ -48,6 +49,7 @@ const Login = () => {
 
       <button type="submit">Login</button>
     </form>
+    </div>
   );
 };
 

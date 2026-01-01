@@ -7,14 +7,41 @@ const interviewSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
+
     role: {
       type: String,
       required: true,
     },
-    questions: [String],
-    answers: [String],
-    feedback: [String],
-    score: Number,
+
+    level: {
+      type: String,
+      required: true,
+    },
+
+    questions: {
+      type: [String],
+      required: true,
+    },
+
+    answers: {
+      type: [String],
+      default: [],
+    },
+
+    feedback: {
+      type: [String],
+      default: [],
+    },
+
+    score: {
+      type: Number,
+      default: 0,
+    },
+
+    completed: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

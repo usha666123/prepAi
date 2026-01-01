@@ -1,0 +1,105 @@
+/* ===== GLOBAL DARK THEME ===== */
+:root {
+  --bg: #0f1220;
+  --surface: #1d2233;
+  --card-bg: #23283f;
+  --border: #2f3040;
+  --accent: #5bb7ff;
+  --text-main: #ececec;
+  --text-muted: #a7aab3;
+  --btn-bg: #3c7cff;
+  --btn-hover: #245bb5;
+  --section-gap: 18px;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+/* ===== SUMMARY WRAPPER ===== */
+.summary-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 36px 24px;
+}
+
+/* ===== SUMMARY CARD ===== */
+.summary-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  padding: 28px 24px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.summary-card h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0;
+  text-align: center;
+}
+
+/* ===== TEXT LINES ===== */
+.summary-card p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--text-main);
+}
+
+.summary-card p b {
+  color: var(--accent-light);
+}
+
+/* ===== HR ===== */
+.summary-card hr {
+  border: 1px solid var(--border);
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+/* ===== BACK BUTTON ===== */
+.summary-card button {
+  align-self: center;
+  background: var(--btn-bg);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: 0.3s ease, transform 0.2s ease;
+}
+
+.summary-card button:hover {
+  background: var(--btn-hover);
+  transform: translateY(-2px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .summary-card {
+    padding: 22px 18px;
+  }
+  .summary-card h2 {
+    font-size: 1.6rem;
+  }
+  .summary-card button {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+  }
+}
